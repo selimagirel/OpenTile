@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTile · Editor guide</title>
+<style>
+@font-face{font-family:Inter;src:url(../inter.woff2)}
+*{box-sizing:border-box}body{background:#0c0d10;color:#e8ebf1;font:16px/1.65 Inter,system-ui;margin:auto;padding:24px;max-width:1080px}
+header,nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #333;padding-bottom:18px;font-size:19px}a,em{color:#68f8cb;text-decoration:none;font-style:normal}a:hover{text-decoration:underline}
+h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.05em;line-height:1.05;margin-bottom:20px}h2{margin:56px 0 10px;letter-spacing:-.04em;font-size:28px}p,li{color:#bfc5cf;max-width:78ch}strong{color:white}kbd{background:#25272c;padding:3px 6px;border:1px solid #42454c;border-radius:4px}
+img{display:block;width:100%;margin-top:22px;border:1px solid #34363c}nav{font-size:14px}footer{padding:40px 0}
+</style></head><body>
+<header><b>Open<em>Tile</em> / Guide</b><a href="../">Open editor ↗</a></header>
+<h1>Build a playable pixel map</h1>
+<p>Start with the generated platformer. Try a different surface, roll a level, then test a jump. Everything runs in your browser. Select any screenshot to see it at full size.</p>
+<nav><a href="#tiles">Tiles</a><a href="#map">Maps</a><a href="#edit">Painting</a><a href="#sky">Background</a><a href="#play">Playtest</a><a href="#export">Export</a></nav>
+<h2 id="tiles"><em>01</em> / Make a variation</h2>
+<p>Choose <strong>Procedural → Variations</strong>. Set the tile size to 32 px and choose Industrial steel, Overgrown Mossy and Overgrown Drip. Use the minus button to return to Base. Step forward to see band shift, warp, clusters, drips and the final color pass. Use the 3×3 preview to check for seams. Roll in this panel to change the surface while keeping the map.</p>
+<a href="variations.png"><img src="variations.png" alt="Side-by-side steel and moss surfaces and pass controls"></a>
+<p><strong>Using your own sheet?</strong> Set the matching cell size before Import PNG. The sheet must have complete cells without spacing. Use the arrows below large sheets for paging. Select a tile, open Tile rules and click a slot to correct the automatic guesses. Right-click a slot to clear it. Variations → Restore original brings back your source colors. Pixel cleanup → Snap PNG can recover enlarged grids. Review the output before applying.</p>
+<h2 id="map"><em>02</em> / Generate a level</h2>
+<p>Open <strong>Map</strong>, choose Platformer and click New map. Raise Gap frequency for more jumps. Roll props keeps the terrain. To keep an area while generating, choose More → Lock region and drag over the area. Keep the dimensions unchanged. Save a recipe first because generating replaces unlocked cells.</p>
+<a href="map.png"><img loading="lazy" src="map.png" alt="Platformer generation controls"></a>
+<p>Switch Generator to <strong>BSP dungeon</strong> for a top-down layout. Try a narrow corridor width and increase loops for more routes. The same sheet can also draw caves or towns.</p>
+<a href="dungeon.png"><img loading="lazy" src="dungeon.png" alt="Connected rooms drawn with the same frost tiles"></a>
+<h2 id="edit"><em>03</em> / Paint and inspect</h2>
+<p>Pick a source tile and click or drag on Terrain to stamp it. Use More → Brush for connected terrain. Checkboxes show or hide layers. The cube tool selects a cell without drawing. Change its collision, or add typed attributes for all copies of a tile or one placement.</p>
+<p><kbd>B</kbd> Brush or stamp · <kbd>E</kbd> Erase · <kbd>R</kbd> Rectangle · <kbd>I</kbd> Pick · <kbd>G</kbd> Grid · <kbd>H</kbd> Pan. Right-drag to pan, scroll to zoom and use Fit to recenter. Undo with Ctrl or Command + Z. Add Shift to redo.</p>
+<h2 id="sky"><em>04</em> / Add a background</h2>
+<p>Black is the default. Download <a href="dusk.png" download>the dusk skyline PNG</a>, then click <strong>+ Background</strong>. PNG, JPEG and WebP images stretch once across the map with nearest-neighbor sampling. Use the map's aspect ratio to avoid distortion. The example is 704 × 304 px for a 44 × 19 grid. Hide the Background layer to compare, or click Remove to return to black.</p>
+<a href="background.png"><img loading="lazy" src="background.png" alt="Uploaded dusk skyline behind a frost platformer"></a>
+<h2 id="play"><em>05</em> / Test the route</h2>
+<p>Click Playtest. Use WASD or arrows, Space to jump, and Esc to edit. Test the gaps yourself. The route check approximates jump bounds. If movement is blocked unexpectedly, inspect the Collision layer.</p>
+<a href="play.png"><img loading="lazy" src="play.png" alt="Playtest controls in the editor"></a>
+<h2 id="export"><em>06</em> / Save and export</h2>
+<p>Save stores one project in this browser. Large images may exceed local storage. For a portable copy use <strong>Export → Recipe</strong>, then Open to restore it. The recipe embeds your imported artwork and background. Check those before sharing.</p>
+<p>Terrain PNG and Emissive PNG share the same layout. Add one pixel of extrusion if your engine samples tile edges. Export ZIP includes a level snapshot, the uploaded background if present, a Tiled map, JSON, CSV and Godot and LDtk data. The Godot resource expects tiles.png in the project root. LDtk layer data needs a project-specific importer.</p>
+<a href="export.png"><img loading="lazy" src="export.png" alt="Download a recipe, matching tile sheets or a ZIP"></a>
+<footer><a href="../">Back to OpenTile</a> · Built by <a href="https://x.com/SelimPy">Selim.py</a></footer></body></html>
