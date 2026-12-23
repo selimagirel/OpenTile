@@ -1,41 +1,70 @@
+<div align="center">
+
 # OpenTile
 
-A browser-based pixel art tileset generator, map editor and playtest sandbox. Built by [Selim.py](https://x.com/SelimPy). No account, API key or backend required.
+**Generate a tileset. Build a level. Play it in your browser.**
 
-[Watch the 30-second demo](docs/OpenTile-showcase.mp4) · [Illustrated guide](docs/guide.md) · [MIT license](LICENSE)
+[Watch the 30-second demo](https://raw.githubusercontent.com/selimagirel/OpenTile/main/docs/OpenTile-showcase.mp4) · [Illustrated guide](docs/guide.md) · [Quick start](#quick-start) · [Export formats](#export-formats)
 
-![Frost platformer with an uploaded skyline](public/guide/background.png)
+[![OpenTile editor showing a frost platformer against a pixel skyline](public/guide/background.png)](docs/OpenTile-showcase.mp4)
 
-## Start locally
+*Built by [Selim.py](https://x.com/SelimPy) · MIT licensed · Runs locally without an account or API key*
 
-Use Node.js 22.18+ and npm. Run these commands from the repository root.
+</div>
+
+OpenTile turns a seed or a PNG sheet into editable platformer and top-down maps. Try a new surface without redrawing the level, lock an area before regenerating, or paint the whole map by hand. The editor supports **16, 32, 64 and 128 px** tiles.
+
+## Quick start
+
+With Node.js 22.18 or newer and npm installed, run
 
 ```sh
+git clone https://github.com/selimagirel/OpenTile.git
+cd OpenTile
 npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. Run `npm test` for the generator checks and `npm run build` for TypeScript validation and the production build. Deploy the contents of `dist/` on static hosting or import the repository into Vercel as a Vite project.
+Open the address printed by Vite. To deploy on **Vercel**, import the repository as a Vite project. Use `npm run build` and the `dist` output directory. No environment variables are required.
 
-## Try the generator
+## Your first level
 
-1. Open **Variations** and choose a template, theme and mutation mode. Compare the original and the five-pass result, or inspect a 3×3 repeat.
-2. Choose **Map** to generate a platformer, dungeon, cave or town. Paint terrain, stamp props and edit collision cells.
-3. Start with black or import a background. [Try the sample skyline](public/guide/dusk.png).
-4. Click **Playtest** and use WASD and Space. Press Esc to edit.
-5. Choose **Export → Recipe** to save an editable project. Use **Export ZIP** for PNG sheets, a snapshot, Tiled, JSON, CSV, Godot and LDtk layer data.
+| 1 · Explore variations | 2 · Generate terrain |
+| --- | --- |
+| [![Material comparison](public/guide/variations.png)](public/guide/variations.png) | [![Procedural platformer](public/guide/map.png)](public/guide/map.png) |
+| Open **Variations**, select a theme and step through all five passes. Compare the source tile with the result or check its 3×3 repeat. | Open **Map → Platformer → New map**. Adjust jump height and gaps. Use **Roll props** to change decorations while keeping terrain. |
+| **3 · Try a dungeon** | **4 · Playtest and export** |
+| [![Top-down rooms](public/guide/dungeon.png)](public/guide/dungeon.png) | [![Export panel](public/guide/export.png)](public/guide/export.png) |
+| Switch to **BSP dungeon** to build connected rooms with the same tiles. Explore caves, random walks and town grids. | Choose **Playtest**, move with WASD and jump with Space. Press Esc to edit. Choose **Export → Recipe** to save your work. |
 
-![Inspect a procedural material](public/guide/variations.png)
+**Bring your own art.** Set the matching tile size before importing a PNG with no gutters. Check inferred corners and edges in **Tile rules**. The background starts black. Try the [sample dusk skyline](public/guide/dusk.png) with **+ Background** on a 44 × 19 map.
 
-## How it works
+**Keep a portable copy.** Save uses one browser storage slot. Recipes embed imported images, including the background. Check the contents before sharing. The [field guide](docs/guide.md) covers painting, shortcuts, collision editing and custom attributes.
 
-- `variation.ts` and `art.ts` generate 16, 32, 64 and 128 px tiles using a seeded random stream. Band shifts, periodic warps, clusters, drips and constrained swaps operate on interior pixels.
-- `mapping.ts`, `world.ts` and `render.ts` resolve tile roles, generate maps and draw the playable scene. Imported tile roles are estimates. Correct them in Tile rules.
-- `shader.ts` handles optional WebGL2 post-processing. `export.ts` writes maps and images. The route solver approximates jump limits. LDtk layer JSON needs an importer and preview shaders are not recreated by game engines.
-- Save uses a single browser storage slot. Recipes include imported images. Share only artwork you have permission to redistribute.
+## Export formats
 
-![BSP dungeon example](public/guide/dungeon.png)
+| Destination | Files | Notes |
+| --- | --- | --- |
+| Artwork | `tiles.png`, `props.png`, `emissive.png`, `normal.png` | Optional 1 px edge extrusion |
+| Level preview | `level.png`, optional `background.png` and `baked.png` | Baking lighting requires WebGL2 |
+| Tiled | `level.tmj` | Keep the referenced atlas beside the map |
+| Godot 4 | `tiles.tres`, `godot-terrain.json` | Place `tiles.png` at the project root |
+| LDtk | `ldtk-level.json` | Layer data for a custom importer |
+| Custom engines | `level.json`, layer CSVs | Collision values are 0 empty, 1 solid, 2 hazard and 3 one-way |
+| OpenTile | `opentile.recipe.json` | Reopen with **Open** |
 
-## Credits
+The route check approximates jump limits. Playtest before shipping. Engine exports do not reproduce every preview shader or biome transition.
 
-OpenTile's original code is MIT licensed. [Sprite Fusion Pixel Snapper](https://github.com/Hugo-Dz/spritefusion-pixel-snapper) runs in a local worker ([MIT license](snap/LICENSE)). [Inter license](public/inter-LICENSE). Private reference packs and local projects are excluded from this repository.
+## Development
+
+Run `npm test` for deterministic generation, connectivity and pixel-role checks. Run `npm run build` for TypeScript validation and a production build.
+
+- [Variation engine](variation.ts) and [atlas renderer](art.ts) handle band shifts, periodic warps, clusters, weathering and constrained swaps.
+- [Tile mapping](mapping.ts), [level generation](world.ts) and [rendering](render.ts) handle placement, collision and playtesting.
+- [Shaders](shader.ts) and [exporters](export.ts) handle preview effects and engine data.
+
+For bug reports, include the seed, tile size, generator, browser and reproduction steps. Remove private artwork from shared recipes.
+
+## License and credits
+
+Original code is released under the [MIT license](LICENSE). [Sprite Fusion Pixel Snapper](https://github.com/Hugo-Dz/spritefusion-pixel-snapper) runs locally in a worker under its [own MIT license](snap/LICENSE). The [Inter font license](public/inter-LICENSE) is included. Local reference packs are excluded from the release.
